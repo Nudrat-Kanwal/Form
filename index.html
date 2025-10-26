@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 400px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, textarea, button {
+  margin: 10px 0;
+  padding: 10px;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  background: #0066ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+#error {
+  color: red;
+}
+
+#success {
+  color: green;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <div class = "field">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <span class = "error" id = "nameerror"></span>
+      </div>
+<div class = "field">
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <span class = "error" id = "emailerror"></span>
+      </div>
+<div class = "field">
+      <label for="message">Message:</label>
+      <textarea id="message" placeholder="Your message..."></textarea>
+      <span class = "error" id = "messagerror"></span>
+      </div>
+      <div class = "actions">
+      <button type="submit">Send</button>
+      <button type="reset">Reset</button>
+      </div>
+      <div class = "status">
+        <div id = "loading" class = "loading" hidden>Sending....</div>
+        <div id = "success" class = "success" hidden>Message sent successfully!</div>
+        <div id ="error" class = "error" hidden>Try again....</div>
+      </div>
+      </form>
+      <section class = "save-ports" aria-label = "Saved submissions (localStorage)">
+        <h2>Saved submissions (localStorage)</h2>
+        <ul id = savelist></ul>
+      </section>
+    
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
